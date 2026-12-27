@@ -1,0 +1,20 @@
+{
+  "name": "CodeFrame — Code Image Studio",
+  "short_name": "CodeFrame",
+  "description": "Zero-dependency, privacy-first code screenshot studio with direct Canvas 2D rendering, Git diff markers, and instant Secret Shield redaction.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d0f12",
+  "theme_color": "#14171c",
+  "categories": ["developer tools", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

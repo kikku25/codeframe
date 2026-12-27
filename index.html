@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" data-workspace="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeFrame — Free Code Screenshot Generator &amp; Secret Blur</title>
+  <meta name="description" content="Free, zero-dependency code screenshot generator and Carbon alternative. Render crisp Canvas 2D images with Git diff marks, focus dimming, and secret blur.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#14171c" id="themeColorMeta">
+  <meta name="author" content="kikku25">
+
+  <!-- REPLACE_SITE_URL: update canonical, OG, and Twitter URLs if using a custom domain -->
+  <link rel="canonical" href="https://kikku25.github.io/codeframe/">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+
+  <!-- Open Graph Social Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CodeFrame">
+  <meta property="og:title" content="CodeFrame — Free Code Screenshot Generator &amp; Secret Blur">
+  <meta property="og:description" content="Create ultra-crisp code screenshots straight on HTML5 Canvas 2D. Highlight lines, show Git +/- diffs, blur API keys automatically, and export 3x PNG or SVG.">
+  <meta property="og:url" content="https://kikku25.github.io/codeframe/">
+  <meta property="og:image" content="https://kikku25.github.io/codeframe/assets/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CodeFrame code image studio showing crisp syntax highlighting, Git diff markers, and redacted API secrets">
+
+  <!-- Twitter / X Social Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CodeFrame — Free Code Screenshot Generator &amp; Secret Blur">
+  <meta name="twitter:description" content="Zero-dependency Carbon alternative with direct Canvas 2D rendering, Git +/- diffs, real-time secret redaction, and serverless share links.">
+  <meta name="twitter:image" content="https://kikku25.github.io/codeframe/assets/og-banner.png">
+  <meta name="twitter:image:alt" content="CodeFrame precision code screenshot studio preview">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CodeFrame",
+    "alternateName": "CodeFrame Code Image Studio",
+    "url": "https://kikku25.github.io/codeframe/",
+    "description": "Free, zero-dependency code screenshot generator and Carbon alternative featuring direct HTML5 Canvas 2D rendering, Git diff markers, line focus dimming, automatic Secret Shield redaction, and 1:1 SVG export.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "browserRequirements": "Requires a modern HTML5 Canvas browser",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "kikku25",
+      "url": "https://github.com/kikku25"
+    },
+    "license": "https://opensource.org/licenses/MIT",
+    "screenshot": "https://kikku25.github.io/codeframe/assets/hero-dark.png",
+    "featureList": [
+      "Direct HTML5 Canvas 2D renderer at 2x and 3x Retina resolution",
+      "1:1 XML-escaped SVG export with true secret omission",
+      "Interactive 5-state line storytelling: Normal, Highlight, Dim, Git Added, Git Removed",
+      "Real-time Secret Shield redaction for API keys, tokens, assignments, emails, and IPv4 addresses",
+      "12 curated flat high-contrast code card themes (6 dark, 6 light)",
+      "Multi-file tabs (up to 4 editable tabs) and drag-and-drop auto-shield for .env files",
+      "Zero-login serverless URL-hash state sharing via gzip CompressionStream",
+      "Independent Day and Night workspace themes"
+    ]
+  }
+  </script>
+
+  <!-- Performance Preconnects -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Highlight.js (syntax tokenization only; never injected into live DOM) -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" integrity="sha512-EBLzUL8XLl+va/zAsmXwS7Z2B1F9HUHkZwyS/VKwh3S7T/U0nF4BaU29EP/ZSf6zgiIxYAnKLu6bJ8dqpmX5uw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="themes.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a href="#main-workspace" class="skip-link">Skip to workspace</a>
+
+  <!-- Hidden Developer Mode (?assets=1): GitHub Asset Pack Exporter -->
+  <div id="assetStudioBar" class="asset-studio-bar" hidden role="region" aria-label="Asset Studio Exporter">
+    <div class="asset-studio-label">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+        <path d="M21 15l-5-5L5 21"></path>
+      </svg>
+      <span>Asset Studio Mode — Export GitHub Asset Pack</span>
+    </div>
+    <div class="asset-studio-actions">
+      <button type="button" class="btn btn-sm" id="assetExportOgBtn">og-banner.png (1200×630)</button>
+      <button type="button" class="btn btn-sm" id="assetExportHeroBtn">hero-dark.png</button>
+      <button type="button" class="btn btn-sm" id="assetExportDiffBtn">diff-and-blur.png</button>
+      <button type="button" class="btn btn-sm" id="assetExportLightBtn">light-workspace.png</button>
+      <button type="button" class="btn btn-sm btn-primary" id="assetExportAllBtn">Export All 4</button>
+    </div>
+  </div>
+
+  <!-- Top Action Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/favicon.svg" alt="" width="28" height="28" class="brand-logo" aria-hidden="true">
+      <h1 class="brand-title">CodeFrame</h1>
+      <span class="brand-badge" title="Zero telemetry, zero server uploads">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>100% Client-Side</span>
+      </span>
+    </div>
+
+    <nav class="topbar-actions" aria-label="Primary actions">
+      <button type="button" class="btn btn-icon" id="workspaceThemeBtn" aria-label="Toggle Day or Night workspace theme" title="Toggle Day/Night (Ctrl/Cmd + K)">
+        <span class="icon-sun" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </span>
+        <span class="icon-moon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </span>
+      </button>
+
+      <button type="button" class="btn btn-copy-link" id="copyLinkBtn" aria-label="Copy shareable link" title="Copy compressed URL share link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+        </svg>
+        <span class="btn-label-hide-sm">Copy Link</span>
+      </button>
+
+      <button type="button" class="btn btn-copy-img" id="copyImageBtn" aria-label="Copy image to clipboard" title="Copy PNG (Ctrl/Cmd + Shift + C)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span class="btn-label-hide-sm">Copy Image</span>
+      </button>
+
+      <div class="export-wrap">
+        <button type="button" class="btn btn-primary" id="exportMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="exportMenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Export</span>
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <div id="exportMenu" class="export-menu" role="menu" hidden>
+          <div class="export-scale-row">
+            <span>PNG Resolution</span>
+            <div class="segmented segmented-compact" role="group" aria-label="Export scale">
+              <button type="button" class="seg-btn scale-btn" data-scale="2" aria-pressed="true">2×</button>
+              <button type="button" class="seg-btn scale-btn" data-scale="3" aria-pressed="false">3×</button>
+            </div>
+          </div>
+
+          <button type="button" class="export-item" id="downloadPngBtn" role="menuitem">
+            <span class="export-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>Download PNG</span>
+            </span>
+            <kbd>Ctrl+S</kbd>
+          </button>
+
+          <button type="button" class="export-item" id="downloadSvgBtn" role="menuitem">
+            <span class="export-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+              <span>Download SVG</span>
+            </span>
+            <kbd>Vector</kbd>
+          </button>
+
+          <button type="button" class="export-item" id="copyAltMdBtn" role="menuitem">
+            <span class="export-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="14" y2="17"></line>
+              </svg>
+              <span>Copy Alt + Markdown</span>
+            </span>
+            <kbd>A11y</kbd>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="main-workspace" class="workspace">
+    <!-- Dockable Control Rail -->
+    <aside class="control-rail" aria-label="Studio controls">
+      <!-- Secret Shield Card (Signature Feature) -->
+      <section class="panel-card shield-card is-active" id="shieldCard" aria-labelledby="shield-heading">
+        <div class="panel-header">
+          <div class="shield-heading" id="shield-heading">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <span>Secret Shield</span>
+          </div>
+          <span class="shield-pill" id="secretCountPill" aria-live="polite">0 found</span>
+        </div>
+
+        <label class="switch-row" for="blurSecretsToggle">
+          <span class="switch-label">Blur Secrets</span>
+          <input type="checkbox" id="blurSecretsToggle" class="switch-input" checked>
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        </label>
+
+        <p class="shield-note">Masks API keys, tokens, secret assignments, emails, and IPv4s locally in Canvas and SVG.</p>
+      </section>
+
+      <!-- Card Theme & Framing -->
+      <section class="panel-card" aria-labelledby="card-style-title">
+        <div class="panel-header">
+          <h2 class="panel-title" id="card-style-title">Card Style</h2>
+          <span class="panel-meta" id="activeThemeName">Obsidian Slate</span>
+        </div>
+
+        <div class="theme-grid" id="themeGrid" role="group" aria-label="Code card themes"></div>
+
+        <div class="field">
+          <span class="field-label">Aspect Ratio</span>
+          <div class="segmented" role="group" aria-label="Aspect ratio preset">
+            <button type="button" class="seg-btn aspect-btn" data-ratio="auto" aria-pressed="true">Auto</button>
+            <button type="button" class="seg-btn aspect-btn" data-ratio="16:9" aria-pressed="false">16:9</button>
+            <button type="button" class="seg-btn aspect-btn" data-ratio="4:5" aria-pressed="false">4:5</button>
+            <button type="button" class="seg-btn aspect-btn" data-ratio="1:1" aria-pressed="false">1:1</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <label for="paddingRange" class="field-label">Padding</label>
+            <span class="field-value" id="paddingValue">48px</span>
+          </div>
+          <input type="range" id="paddingRange" min="16" max="96" step="4" value="48">
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <label for="radiusRange" class="field-label">Corner Radius</label>
+            <span class="field-value" id="radiusValue">14px</span>
+          </div>
+          <input type="range" id="radiusRange" min="0" max="24" step="2" value="14">
+        </div>
+      </section>
+
+      <!-- Window & Typography -->
+      <section class="panel-card" aria-labelledby="window-type-title">
+        <div class="panel-header">
+          <h2 class="panel-title" id="window-type-title">Window &amp; Type</h2>
+          <span class="panel-meta" id="exportScaleReadout">2× PNG</span>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Window Dots</span>
+          <div class="segmented" role="group" aria-label="Window bar controls">
+            <button type="button" class="seg-btn window-btn" data-window="dots" aria-pressed="true">Dots</button>
+            <button type="button" class="seg-btn window-btn" data-window="outline" aria-pressed="false">Outline</button>
+            <button type="button" class="seg-btn window-btn" data-window="none" aria-pressed="false">None</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="languageSelect" class="field-label">Language</label>
+          <select id="languageSelect" class="select-input"></select>
+        </div>
+
+        <div class="field">
+          <label for="fontSelect" class="field-label">Code Font</label>
+          <select id="fontSelect" class="select-input">
+            <option value="JetBrains Mono">JetBrains Mono</option>
+            <option value="Fira Code">Fira Code</option>
+            <option value="System Mono">System Mono</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <label for="fontSizeRange" class="field-label">Font Size</label>
+            <span class="field-value" id="fontSizeValue">14px</span>
+          </div>
+          <input type="range" id="fontSizeRange" min="12" max="20" step="1" value="14">
+        </div>
+
+        <div class="field">
+          <label for="footerHandleInput" class="field-label">Footer Handle</label>
+          <input type="text" id="footerHandleInput" class="text-input" maxlength="48" placeholder="@handle or filename">
+        </div>
+
+        <label class="switch-row" for="lineNumbersToggle">
+          <span class="switch-label">Line Numbers</span>
+          <input type="checkbox" id="lineNumbersToggle" class="switch-input" checked>
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        </label>
+
+        <label class="switch-row" for="showTabsToggle">
+          <span class="switch-label">Show File Tabs</span>
+          <input type="checkbox" id="showTabsToggle" class="switch-input" checked>
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        </label>
+
+        <label class="switch-row" for="softWrapToggle">
+          <span class="switch-label">Soft Wrap Long Lines</span>
+          <input type="checkbox" id="softWrapToggle" class="switch-input" checked>
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        </label>
+      </section>
+    </aside>
+
+    <!-- Studio Stage & Code Editor -->
+    <section class="studio-col" aria-label="Canvas preview and code editor">
+      <div class="stage-wrap" id="stageWrap">
+        <div class="canvas-frame">
+          <canvas id="previewCanvas" width="900" height="520" role="img" aria-label="Live rendered code image preview"></canvas>
+        </div>
+      </div>
+
+      <div class="stage-status" aria-live="polite">
+        <div class="stage-status-left">
+          <span class="status-chip" id="dimensionsReadout">— × —</span>
+          <span class="status-chip" id="detectedLangBadge">JavaScript</span>
+          <span id="lineMarksSummary">2 marked lines</span>
+        </div>
+        <div class="stage-status-right">
+          <span>Drop any source or <code>.env</code> file to import</span>
+          <button type="button" class="btn btn-sm btn-ghost" id="shortcutsOpenBtn" aria-haspopup="dialog">Shortcuts</button>
+        </div>
+      </div>
+
+      <!-- Synchronized Multi-Tab Code Editor -->
+      <div class="editor-panel" aria-label="Code editor">
+        <div class="tabs-bar">
+          <div class="tabs-list" id="tabsList" role="tablist" aria-label="Open file tabs"></div>
+          <button type="button" class="tab-add-btn" id="addTabBtn" aria-label="Add new file tab" title="Add tab (max 4)">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="editor-toolbar">
+          <div class="editor-hint">
+            <span>Click line numbers to cycle:</span>
+            <span class="hint-tag hint-hl">Highlight</span>
+            <span class="hint-tag">Dim</span>
+            <span class="hint-tag hint-add">+ Added</span>
+            <span class="hint-tag hint-rem">- Removed</span>
+          </div>
+          <div class="editor-tools">
+            <input type="file" id="fileInput" class="sr-only" accept=".js,.mjs,.cjs,.ts,.tsx,.jsx,.py,.php,.sql,.json,.html,.htm,.css,.scss,.env,.yml,.yaml,.sh,.bash,.go,.rs,.java,.cs,.cpp,.cc,.c,.h,.rb,.swift,.kt,.md,.xml,.svg,.graphql,.gql,.ini,.toml,.diff,.txt">
+            <button type="button" class="btn btn-sm" id="loadFileBtn">Load File</button>
+            <button type="button" class="btn btn-sm" id="clearMarksBtn">Clear Marks</button>
+          </div>
+        </div>
+
+        <div class="editor-body">
+          <div class="line-gutter" id="lineGutter" aria-label="Line markers gutter"></div>
+          <textarea
+            id="codeInput"
+            class="code-textarea"
+            spellcheck="false"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            aria-label="Source code input"
+            placeholder="Paste code or drag a source file anywhere on this window..."
+          ></textarea>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-left">
+      <span>Zero dependencies · Zero telemetry · Runs offline</span>
+      <span class="footer-shortcuts">
+        <kbd class="footer-kbd">Ctrl+S</kbd> PNG &nbsp;
+        <kbd class="footer-kbd">Ctrl+Shift+C</kbd> Copy &nbsp;
+        <kbd class="footer-kbd">Ctrl+K</kbd> Day/Night
+      </span>
+    </div>
+    <div class="footer-right">
+      <a href="https://github.com/kikku25/codeframe" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+      <a href="https://github.com/kikku25/codeframe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="footer-link">MIT License</a>
+    </div>
+  </footer>
+
+  <!-- Full-Window Drag-and-Drop Overlay -->
+  <div id="dropOverlay" class="drop-overlay" aria-hidden="true">
+    <div class="drop-card">
+      <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="17 8 12 3 7 8"></polyline>
+        <line x1="12" y1="3" x2="12" y2="15"></line>
+      </svg>
+      <h2>Drop file to load</h2>
+      <p>Sets tab title and language automatically. Files containing <code>.env</code> or <code>secret</code> enable Secret Shield automatically.</p>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Dialog -->
+  <dialog id="shortcutsDialog" class="shortcuts-dialog" aria-labelledby="shortcutsTitle">
+    <div class="dialog-head">
+      <h2 id="shortcutsTitle">Keyboard Shortcuts</h2>
+      <button type="button" class="btn btn-sm btn-ghost" id="shortcutsCloseBtn" aria-label="Close shortcuts dialog">Close</button>
+    </div>
+    <ul class="dialog-list">
+      <li><span>Download PNG (active 2× / 3× scale)</span><kbd>Ctrl / Cmd + S</kbd></li>
+      <li><span>Copy PNG image to clipboard</span><kbd>Ctrl / Cmd + Shift + C</kbd></li>
+      <li><span>Toggle Day / Night workspace</span><kbd>Ctrl / Cmd + K</kbd></li>
+      <li><span>Indent selection in editor</span><kbd>Tab</kbd></li>
+      <li><span>Leave code editor focus</span><kbd>Esc</kbd></li>
+    </ul>
+  </dialog>
+
+  <!-- Live Toast Notifications -->
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

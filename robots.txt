@@ -1,0 +1,5 @@
+# REPLACE_SITE_URL: update sitemap URL if deploying under a custom domain
+User-agent: *
+Allow: /
+
+Sitemap: https://kikku25.github.io/codeframe/sitemap.xml
